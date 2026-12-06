@@ -1,0 +1,55 @@
+{
+  "version": "v1",
+  "frozen_on": "2026-12-05",
+  "primary_horizon": "60s",
+  "horizons": [
+    "1s",
+    "5s",
+    "30s",
+    "60s",
+    "300s"
+  ],
+  "splits": {
+    "train": {
+      "start": "2020-02-03",
+      "end": "2020-02-14",
+      "n_days": 10
+    },
+    "validation": {
+      "start": "2020-02-18",
+      "end": "2020-02-21",
+      "n_days": 4
+    },
+    "test": {
+      "start": "2020-02-24",
+      "end": "2020-02-28",
+      "n_days": 5
+    }
+  },
+  "split_rules": [
+    "Splits are by trading date: every date belongs to exactly one split, and train < validation < test in calendar time.",
+    "2020-02-17 is a market holiday (no data).",
+    "The test week (2020-02-24 .. 02-28) is the start of the COVID-19 sell-off: it is a regime-shift holdout, not an i.i.d. one.",
+    "Outcome windows (max 300 s) never cross 16:00 because events start by 15:55, so every outcome stays inside its own session and split.",
+    "Static thresholds and medians are estimated on train in-sample rows only (feature_params.json). Rolling features (low_depth, depth_rel_roll) use strictly earlier same-day events and are not fitted."
+  ],
+  "sample_rules": {
+    "in_sample": "prevalid & ok_60s & not xs_60s & time >= 09:36:00",
+    "prevalid": "pre-trade NBBO has bid>0, ask>=bid, bsize>0, asize>0",
+    "ok_60s / xs_60s": "the outcome NBBO at time+60s is valid and does not cross 16:00",
+    "warm-up": "events in 09:35:00-09:36:00 are dropped so the 60 s look-back windows built from the event table are complete",
+    "kept_and_flagged": "stale (qage>1s), locked (ask=bid), tick_sign (smethod != quote), oddlot (size<100), iso, mixed_ts (nside>1): kept in the main sample, flagged for robustness",
+    "other_horizons": "y_h is NaN where ok_h is false; the in_sample flag is defined on the primary horizon only"
+  },
+  "preregistered": {
+    "primary_metric": "validation/test MAE and RMSE averaged with equal weight over the 7 instruments (MEAN_OVER_SYMS); pooled-row and per-instrument metrics also reported",
+    "secondary_horizon": "5s",
+    "low_depth_primary": "rolling: depth <= 25th percentile of same-sym same-day pre-trade depth in [t-30min, t)",
+    "low_depth_robustness": [
+      "rolling 10min window (low_depth_roll10)",
+      "static train percentile per sym (low_depth_static)",
+      "static train percentile per sym x bucket (low_depth_tod)"
+    ],
+    "test_week": "2020-02-24..02-28 treated as a regime-shift (COVID) holdout"
+  }
+}

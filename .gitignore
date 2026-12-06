@@ -1,0 +1,14 @@
+# OS / Python
+.DS_Store
+__pycache__/
+*.pyc
+
+# build artifacts: rebuilt by `python 02_baseline/build_features.py` (~45 s, offline);
+# verify with the content hash in HANDOFF.md
+02_baseline/modeling.parquet
+
+# partial and temporary outputs of the q runners
+*_partial.parquet
+*_partial.csv
+*.tmp/
+*.tmp

@@ -1,0 +1,25 @@
+
+Welcome to KDB-X Community Edition!
+For Community support, please visit https://kx.com/slack
+Tutorials can be found at https://github.com/KxSystems/tutorials
+Ready to go beyond the Community Edition? Email preview@kx.com
+
+2020.02.03:   380,864 events   59.0s
+2020.02.04:   450,435 events  115.6s
+2020.02.05:   452,484 events  139.3s
+2020.02.06:   360,647 events   72.3s
+2020.02.07:   237,681 events   41.5s
+2020.02.10:   227,570 events   63.4s
+2020.02.11:   238,244 events   43.1s
+2020.02.12:   246,822 events   40.4s
+2020.02.13:   285,601 events   47.8s
+2020.02.14:   197,468 events   29.5s
+2020.02.18:   211,869 events   35.3s
+2020.02.19:   243,969 events   49.3s
+2020.02.20:   246,720 events   40.6s
+2020.02.21:   250,144 events   73.0s
+2020.02.24:   353,393 events   64.4s
+2020.02.25:   477,571 events   46.5s
+2020.02.26:   413,991 events   66.5s
+2020.02.27:   596,429 events   86.3s
+2020.02.28:   835,708 events   76.8s
